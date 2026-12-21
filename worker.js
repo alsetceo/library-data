@@ -4,7 +4,7 @@ const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
 const LIBRARIES = { wishlist: { page: "/wishlist-library/", file: "wishlist.json" } };
-const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall"];
+const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall","discontinued"];
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const STATE_COOKIE = "__Host-library_state";
@@ -105,8 +105,8 @@ function validWishlist(data) {
   for (const category of CATEGORIES) {
     if (!Array.isArray(data.items[category])) return false;
     for (const item of data.items[category]) {
-      if (!item || Object.keys(item).length!==3 || typeof item.id!=="string" || !item.id || item.id.length>100 || seen.has(item.id) || typeof item.name!=="string" || !item.name.trim() || item.name.length>200) return false;
-      if (!["priority","purchased","stocked"].includes(item.status) && !(category==="catchall"&&item.status===null)) return false;
+      if (!item || ![3,4].includes(Object.keys(item).length) || Object.keys(item).some(k=>!["id","name","status","note"].includes(k)) || (Object.hasOwn(item,"note") && (typeof item.note!=="string" || item.note.length>1000)) || typeof item.id!=="string" || !item.id || item.id.length>100 || seen.has(item.id) || typeof item.name!=="string" || !item.name.trim() || item.name.length>200) return false;
+      if (category==="discontinued" ? item.status!==null : !["priority","purchased","stocked"].includes(item.status) && !(category==="catchall"&&item.status===null)) return false;
       seen.add(item.id);
     }
   }
@@ -150,7 +150,7 @@ export default {
   async fetch(req,env) {
     try {
       const url=new URL(req.url);
-      if (url.pathname==="/" && req.method==="GET") return json(req,{service:"library-api",status:"ok",schema:3});
+      if (url.pathname==="/" && req.method==="GET") return json(req,{service:"library-api",status:"ok",schema:4});
       if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return json(req,{error:"Authentication not configured"},503);
       if (url.pathname==="/auth/start" && req.method==="GET") return await login(req,url,env);
       if (url.pathname==="/auth/callback" && req.method==="GET") return await callback(req,url,env);
