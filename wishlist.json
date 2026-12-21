@@ -25,6 +25,11 @@
         "status": "priority"
       },
       {
+        "id": "migration-skincare-5",
+        "name": "Althea Relief Cream",
+        "status": "stocked"
+      },
+      {
         "id": "migration-skincare-2",
         "name": "Paulas Choice Salicylic Toner",
         "status": "stocked"
@@ -37,11 +42,6 @@
       {
         "id": "migration-skincare-4",
         "name": "Innbeauty Gel Cream",
-        "status": "stocked"
-      },
-      {
-        "id": "migration-skincare-5",
-        "name": "Althea Relief Cream",
         "status": "stocked"
       },
       {
