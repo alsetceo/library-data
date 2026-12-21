@@ -99,6 +99,11 @@
         "status": "purchased"
       },
       {
+        "id": "3c656e09-e9f7-4197-b195-74731aee9e49",
+        "name": "Amlactin",
+        "status": "purchased"
+      },
+      {
         "id": "2c516583-66d3-45e8-9ff3-592e71ff4c11",
         "name": "Althea Relief Cream",
         "status": "stocked"
@@ -111,11 +116,6 @@
       {
         "id": "67c63d56-c836-4285-b189-a9b5291268ae",
         "name": "Cetaphil Salicylic Body Wash",
-        "status": "purchased"
-      },
-      {
-        "id": "3c656e09-e9f7-4197-b195-74731aee9e49",
-        "name": "Amlactin",
         "status": "purchased"
       },
       {
