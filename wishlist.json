@@ -67,6 +67,12 @@
         "status": "priority"
       },
       {
+        "id": "migration-skincare-3",
+        "name": "Innbeauty Extreme Cream",
+        "status": "stocked",
+        "note": "Contains exfoliating acids. Neck/chest."
+      },
+      {
         "id": "663c769f-45b3-4429-9d63-4c7df1110ab6",
         "name": "Innbeauty Glaze Bronze",
         "status": "purchased"
@@ -105,12 +111,6 @@
         "id": "2c516583-66d3-45e8-9ff3-592e71ff4c11",
         "name": "Althea Relief Cream",
         "status": "stocked"
-      },
-      {
-        "id": "migration-skincare-3",
-        "name": "Innbeauty Extreme Cream",
-        "status": "stocked",
-        "note": "Contains exfoliating acids. Neck/chest."
       }
     ],
     "dental": [],
