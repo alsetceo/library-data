@@ -1,0 +1,92 @@
+{
+  "items": {
+    "hair": [],
+    "makeup": [
+      {
+        "id": "migration-makeup-1",
+        "name": "Rhode Scented Vanilla",
+        "status": "purchased"
+      }
+    ],
+    "skincare": [
+      {
+        "id": "migration-skincare-1",
+        "name": "Peach & Lily Serum",
+        "status": "priority"
+      },
+      {
+        "id": "migration-skincare-2",
+        "name": "Paulas Choice Salicylic Toner",
+        "status": "stocked"
+      },
+      {
+        "id": "migration-skincare-3",
+        "name": "Innbeauty Extreme Cream",
+        "status": "stocked"
+      },
+      {
+        "id": "migration-skincare-4",
+        "name": "Innbeauty Gel Cream",
+        "status": "stocked"
+      },
+      {
+        "id": "migration-skincare-5",
+        "name": "Althea Relief Cream",
+        "status": "stocked"
+      },
+      {
+        "id": "migration-skincare-6",
+        "name": "Althea Barrier Cream",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-skincare-7",
+        "name": "Skin 1004 Sunscreen",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-skincare-8",
+        "name": "Paulas Choice Travel Sunscreen",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-skincare-9",
+        "name": "Tazarotene",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-skincare-10",
+        "name": "Onesize Base Thinner",
+        "status": "priority"
+      },
+      {
+        "id": "migration-skincare-11",
+        "name": "Natasha Denona N6 Drops",
+        "status": "priority"
+      }
+    ],
+    "body": [],
+    "tanning": [
+      {
+        "id": "migration-tanning-1",
+        "name": "Isle of Paradise Drops Medium",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-tanning-2",
+        "name": "Loving Tan Express Travel",
+        "status": "purchased"
+      },
+      {
+        "id": "migration-tanning-3",
+        "name": "Innbeauty Glaze Bronze",
+        "status": "purchased"
+      }
+    ],
+    "nails": [],
+    "dental": [],
+    "clothing": [],
+    "exercise": [],
+    "catchall": []
+  }
+}
