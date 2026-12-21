@@ -31,7 +31,8 @@
       {
         "id": "migration-skincare-6",
         "name": "Althea Barrier Cream",
-        "status": "purchased"
+        "status": "purchased",
+        "note": "Blue Gray Tint"
       },
       {
         "id": "migration-skincare-7",
