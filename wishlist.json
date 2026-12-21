@@ -136,6 +136,11 @@
         "id": "631cdc1d-f946-4518-9525-3656f9c2e4a1",
         "name": "Laser Hair Removal",
         "status": "purchased"
+      },
+      {
+        "id": "854b85a9-1be2-4e75-a98b-7bcea700dfdc",
+        "name": "Compression Socks",
+        "status": "purchased"
       }
     ],
     "manicure": [],
