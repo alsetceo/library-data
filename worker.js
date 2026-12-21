@@ -4,7 +4,7 @@ const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
 const LIBRARIES = { wishlist: { page: "/wishlist-library/", file: "wishlist.json" } };
-const CATEGORIES = ["hair","makeup","skincare","body","tanning","nails","dental","clothing","exercise","catchall"];
+const CATEGORIES = ["hair","makeup","lip","skincare","body","tanning","manicure","pedicure","essentials","clothing","shoes","bags","health","dental","exercise","catchall"];
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const STATE_COOKIE = "__Host-library_state";
@@ -150,7 +150,7 @@ export default {
   async fetch(req,env) {
     try {
       const url=new URL(req.url);
-      if (url.pathname==="/" && req.method==="GET") return json(req,{service:"library-api",status:"ok"});
+      if (url.pathname==="/" && req.method==="GET") return json(req,{service:"library-api",status:"ok",schema:2});
       if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return json(req,{error:"Authentication not configured"},503);
       if (url.pathname==="/auth/start" && req.method==="GET") return await login(req,url,env);
       if (url.pathname==="/auth/callback" && req.method==="GET") return await callback(req,url,env);
