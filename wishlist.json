@@ -83,12 +83,6 @@
         "status": "purchased"
       },
       {
-        "id": "40e74ce4-e4ac-464f-b8ae-48e3c93a7970",
-        "name": "Rhode Barrier Butter",
-        "status": "stocked",
-        "note": "Ankles/Feet"
-      },
-      {
         "id": "34258522-d0d1-4c22-9e9f-2e4a47ea4dd9",
         "name": "Eos Amber Travel",
         "status": "purchased"
@@ -97,6 +91,12 @@
         "id": "80e73e6b-3c4d-44ce-b58a-4f4329f6ac8b",
         "name": "Naturium Bio-Lipid Lotion",
         "status": "purchased"
+      },
+      {
+        "id": "40e74ce4-e4ac-464f-b8ae-48e3c93a7970",
+        "name": "Rhode Barrier Butter",
+        "status": "stocked",
+        "note": "Ankles/Feet"
       },
       {
         "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
