@@ -112,6 +112,11 @@
         "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
         "name": "Prequel Gleanser",
         "status": "stocked"
+      },
+      {
+        "id": "67c63d56-c836-4285-b189-a9b5291268ae",
+        "name": "Cetaphil Salicylic Body WASH",
+        "status": "purchased"
       }
     ],
     "dental": [],
