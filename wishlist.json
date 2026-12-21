@@ -131,7 +131,13 @@
     ],
     "dental": [],
     "exercise": [],
-    "health": [],
+    "health": [
+      {
+        "id": "631cdc1d-f946-4518-9525-3656f9c2e4a1",
+        "name": "Laser Hair Removal",
+        "status": "purchased"
+      }
+    ],
     "manicure": [],
     "pedicure": [],
     "tanning": [
