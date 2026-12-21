@@ -73,14 +73,14 @@
         "note": "Contains exfoliating acids. Neck/Chest."
       },
       {
-        "id": "663c769f-45b3-4429-9d63-4c7df1110ab6",
-        "name": "Innbeauty Glaze Bronze",
-        "status": "purchased"
-      },
-      {
         "id": "b22d5489-b2cd-4c44-a743-4d06eb2d01d1",
         "name": "Paulas Choice Salicylic Toner",
         "status": "stocked"
+      },
+      {
+        "id": "663c769f-45b3-4429-9d63-4c7df1110ab6",
+        "name": "Innbeauty Glaze Bronze",
+        "status": "purchased"
       },
       {
         "id": "40e74ce4-e4ac-464f-b8ae-48e3c93a7970",
