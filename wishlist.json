@@ -108,6 +108,11 @@
         "id": "b22d5489-b2cd-4c44-a743-4d06eb2d01d1",
         "name": "Paulas Choice Salicylic Toner",
         "status": "stocked"
+      },
+      {
+        "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
+        "name": "Prequel Gleanser",
+        "status": "purchased"
       }
     ],
     "tanning": [
