@@ -78,11 +78,6 @@
         "status": "stocked"
       },
       {
-        "id": "663c769f-45b3-4429-9d63-4c7df1110ab6",
-        "name": "Innbeauty Glaze Bronze",
-        "status": "purchased"
-      },
-      {
         "id": "34258522-d0d1-4c22-9e9f-2e4a47ea4dd9",
         "name": "Eos Amber Travel",
         "status": "purchased"
@@ -90,6 +85,11 @@
       {
         "id": "80e73e6b-3c4d-44ce-b58a-4f4329f6ac8b",
         "name": "Naturium Bio-Lipid Lotion",
+        "status": "purchased"
+      },
+      {
+        "id": "663c769f-45b3-4429-9d63-4c7df1110ab6",
+        "name": "Innbeauty Glaze Bronze",
         "status": "purchased"
       },
       {
