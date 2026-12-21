@@ -25,7 +25,8 @@
       {
         "id": "migration-skincare-4",
         "name": "Innbeauty Gel Cream",
-        "status": "stocked"
+        "status": "stocked",
+        "note": "Blue Mica"
       },
       {
         "id": "migration-skincare-6",
