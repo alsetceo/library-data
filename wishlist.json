@@ -99,11 +99,6 @@
         "note": "Ankles/Feet"
       },
       {
-        "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
-        "name": "Prequel Gleanser",
-        "status": "stocked"
-      },
-      {
         "id": "2c516583-66d3-45e8-9ff3-592e71ff4c11",
         "name": "Althea Relief Cream",
         "status": "stocked"
@@ -112,6 +107,11 @@
         "id": "a222ab3a-6333-437d-8cfd-14fc000a3656",
         "name": "Prequel Half Half (Hands)",
         "status": "purchased"
+      },
+      {
+        "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
+        "name": "Prequel Gleanser",
+        "status": "stocked"
       }
     ],
     "dental": [],
