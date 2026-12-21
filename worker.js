@@ -1,0 +1,162 @@
+const ORIGIN = "https://alsetceo.github.io";
+const CALLBACK = "https://library-api.alsetceo.workers.dev/auth/callback";
+const USER_ID = 343815330;
+const REPO_ID = "1505293552";
+const REPO = "alsetceo/library-data";
+const LIBRARIES = { wishlist: { page: "/wishlist-library/", file: "wishlist.json" } };
+const CATEGORIES = ["hair","makeup","skincare","body","tanning","nails","dental","clothing","exercise","catchall"];
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+const STATE_COOKIE = "__Host-library_state";
+const SESSION_COOKIE = "__Host-library_session";
+
+function b64(bytes) {
+  return btoa(Array.from(bytes, b => String.fromCharCode(b)).join(""));
+}
+function unb64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+function b64url(bytes) { return b64(bytes).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function fromUrl(s) { return unb64(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")); }
+function random() { return b64url(crypto.getRandomValues(new Uint8Array(32))); }
+function cookie(req,name) {
+  for (const part of (req.headers.get("Cookie") || "").split(";")) {
+    const [key,...value] = part.trim().split("=");
+    if (key === name) return value.join("=");
+  }
+  return "";
+}
+function setCookie(name,value,age) {
+  return name+"="+value+"; Path=/; Max-Age="+age+"; HttpOnly; Secure; SameSite=Lax";
+}
+async function key(env, purpose) {
+  const material = await crypto.subtle.importKey("raw",encoder.encode(env.GITHUB_CLIENT_SECRET),"HKDF",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:encoder.encode("alsetceo-library-api-v1"),info:encoder.encode(purpose)},material,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function seal(value,env,purpose) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt({name:"AES-GCM",iv},await key(env,purpose),encoder.encode(JSON.stringify(value)));
+  return b64url(iv)+"."+b64url(new Uint8Array(ciphertext));
+}
+async function unseal(value,env,purpose) {
+  try {
+    if (!value || value.length>8192) return null;
+    const [iv,data,extra] = value.split(".");
+    if (!iv || !data || extra || fromUrl(iv).length!==12) return null;
+    const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:fromUrl(iv)},await key(env,purpose),fromUrl(data));
+    const object=JSON.parse(decoder.decode(plain));
+    return object.exp > Date.now() ? object : null;
+  } catch { return null; }
+}
+function session(value) { return value && value.uid===USER_ID && typeof value.token==="string" ? value : null; }
+function headers(req) {
+  const h = new Headers({"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff","Vary":"Origin"});
+  if (req.headers.get("Origin")===ORIGIN) h.set("Access-Control-Allow-Origin",ORIGIN);
+  return h;
+}
+function json(req,body,status=200) {
+  const h=headers(req);
+  h.set("Content-Type","application/json; charset=utf-8");
+  return new Response(JSON.stringify(body),{status,headers:h});
+}
+function redirect(req,url,cookies=[]) {
+  const h=headers(req);
+  h.set("Location",url);
+  for(const c of cookies) h.append("Set-Cookie",c);
+  return new Response(null,{status:302,headers:h});
+}
+function returnTo(req,library,envelope,cookies=[]) {
+  return redirect(req,ORIGIN+LIBRARIES[library].page+"#library_session="+encodeURIComponent(envelope),cookies);
+}
+async function github(path,token,options={}) {
+  return fetch("https://api.github.com"+path,{
+    ...options,
+    headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"User-Agent":"alsetceo-library-api","X-GitHub-Api-Version":"2026-03-10","Cache-Control":"no-cache",...(options.headers||{})}
+  });
+}
+async function login(req,url,env) {
+  const library=url.searchParams.get("library")||"wishlist";
+  if (!Object.hasOwn(LIBRARIES,library)) return json(req,{error:"Unknown library"},400);
+  const existing=cookie(req,SESSION_COOKIE);
+  if (url.searchParams.get("fresh")!=="1" && session(await unseal(existing,env,"session"))) return returnTo(req,library,existing);
+  const state=random(),verifier=random();
+  const challenge=b64url(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(verifier))));
+  const stateValue=await seal({state,verifier,library,exp:Date.now()+600000},env,"oauth-state");
+  const target=new URL("https://github.com/login/oauth/authorize");
+  target.search=new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,redirect_uri:CALLBACK,state,code_challenge:challenge,code_challenge_method:"S256",scope:"offline_access"});
+  return redirect(req,target.href,[setCookie(STATE_COOKIE,stateValue,600)]);
+}
+async function callback(req,url,env) {
+  const prior=await unseal(cookie(req,STATE_COOKIE),env,"oauth-state");
+  if (!prior || !Object.hasOwn(LIBRARIES,prior.library) || !url.searchParams.get("code") || prior.state!==url.searchParams.get("state")) return json(req,{error:"Sign-in expired or invalid. Start again from your library."},400);
+  const exchange=await fetch("https://github.com/login/oauth/access_token",{
+    method:"POST",headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code:url.searchParams.get("code"),redirect_uri:CALLBACK,code_verifier:prior.verifier,repository_id:REPO_ID})
+  });
+  const result=await exchange.json();
+  if (!exchange.ok || typeof result.access_token!=="string") return json(req,{error:"GitHub authorization failed."},401);
+  const identity=await github("/user",result.access_token);
+  if (!identity.ok || (await identity.json()).id!==USER_ID) return json(req,{error:"This account is not authorized."},403);
+  const duration=Math.min(Number(result.expires_in)||28800,28800)-60;
+  const envelope=await seal({uid:USER_ID,token:result.access_token,exp:Date.now()+duration*1000},env,"session");
+  return returnTo(req,prior.library,envelope,[setCookie(STATE_COOKIE,"",0),setCookie(SESSION_COOKIE,envelope,duration)]);
+}
+function validWishlist(data) {
+  if (!data || typeof data!=="object" || Array.isArray(data) || Object.keys(data).length!==1 || !data.items || Object.keys(data.items).length!==CATEGORIES.length) return false;
+  const seen=new Set();
+  for (const category of CATEGORIES) {
+    if (!Array.isArray(data.items[category])) return false;
+    for (const item of data.items[category]) {
+      if (!item || Object.keys(item).length!==3 || typeof item.id!=="string" || !item.id || item.id.length>100 || seen.has(item.id) || typeof item.name!=="string" || !item.name.trim() || item.name.length>200) return false;
+      if (!["priority","purchased","stocked"].includes(item.status) && !(category==="catchall"&&item.status===null)) return false;
+      seen.add(item.id);
+    }
+  }
+  return true;
+}
+async function dataAPI(req,env,library) {
+  if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
+  if (req.method==="OPTIONS") {
+    const h=headers(req);
+    h.set("Access-Control-Allow-Methods","GET, PUT, OPTIONS");
+    h.set("Access-Control-Allow-Headers","Authorization, Content-Type");
+    return new Response(null,{status:204,headers:h});
+  }
+  if (!["GET","PUT"].includes(req.method)) return json(req,{error:"Method not allowed"},405);
+  const bearer=(req.headers.get("Authorization")||"").match(/^Bearer (.+)$/);
+  const auth=session(await unseal(bearer?.[1],env,"session"));
+  if (!auth) return json(req,{error:"Sign in again"},401);
+  const path="/repos/"+REPO+"/contents/"+LIBRARIES[library].file;
+  if (req.method==="GET") {
+    const result=await github(path+"?ref=main",auth.token);
+    if (!result.ok) return json(req,{error:result.status===401?"Sign in again":"Could not load data"},result.status===401?401:502);
+    const file=await result.json();
+    const data=JSON.parse(decoder.decode(unb64(file.content.replace(/\s/g,""))));
+    return json(req,{data,sha:file.sha});
+  }
+  if (!(req.headers.get("Content-Type")||"").startsWith("application/json")) return json(req,{error:"JSON required"},415);
+  const input=await req.text();
+  if (input.length>500000) return json(req,{error:"Data too large"},413);
+  let body;
+  try { body=JSON.parse(input); } catch { return json(req,{error:"Invalid JSON"},400); }
+  if (!body || !/^[a-f0-9]{40}$/.test(body.sha||"") || !validWishlist(body.data)) return json(req,{error:"Invalid data"},400);
+  const result=await github(path,auth.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    message:"Update wishlist",content:b64(encoder.encode(JSON.stringify(body.data,null,2)+"\n")),sha:body.sha,branch:"main"
+  })});
+  if (result.status===409 || result.status===422) return json(req,{error:"The list changed elsewhere. Reload to avoid overwriting changes."},409);
+  if (!result.ok) return json(req,{error:result.status===401?"Sign in again":"Could not save data"},result.status===401?401:502);
+  const updated=await result.json();
+  return json(req,{sha:updated.content.sha});
+}
+export default {
+  async fetch(req,env) {
+    try {
+      const url=new URL(req.url);
+      if (url.pathname==="/" && req.method==="GET") return json(req,{service:"library-api",status:"ok"});
+      if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return json(req,{error:"Authentication not configured"},503);
+      if (url.pathname==="/auth/start" && req.method==="GET") return await login(req,url,env);
+      if (url.pathname==="/auth/callback" && req.method==="GET") return await callback(req,url,env);
+      const library=url.pathname.match(/^\/api\/([a-z-]+)$/)?.[1];
+      if (library && Object.hasOwn(LIBRARIES,library)) return await dataAPI(req,env,library);
+      return json(req,{error:"Not found"},404);
+    } catch { return json(req,{error:"Unexpected server error"},500); }
+  }
+};
