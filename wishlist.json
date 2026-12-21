@@ -104,7 +104,8 @@
       {
         "id": "migration-skincare-3",
         "name": "Innbeauty Extreme Cream",
-        "status": "stocked"
+        "status": "stocked",
+        "note": "Contains exfoliating acids"
       }
     ],
     "dental": [],
