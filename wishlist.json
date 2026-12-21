@@ -36,11 +36,6 @@
         "status": "stocked"
       },
       {
-        "id": "migration-skincare-3",
-        "name": "Innbeauty Extreme Cream",
-        "status": "stocked"
-      },
-      {
         "id": "migration-skincare-4",
         "name": "Innbeauty Gel Cream",
         "status": "stocked"
@@ -117,6 +112,11 @@
       {
         "id": "2c516583-66d3-45e8-9ff3-592e71ff4c11",
         "name": "Althea Relief Cream",
+        "status": "stocked"
+      },
+      {
+        "id": "migration-skincare-3",
+        "name": "Innbeauty Extreme Cream",
         "status": "stocked"
       }
     ],
