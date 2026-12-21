@@ -85,6 +85,11 @@
         "id": "40e74ce4-e4ac-464f-b8ae-48e3c93a7970",
         "name": "Rhode Barrier Butter",
         "status": "stocked"
+      },
+      {
+        "id": "34258522-d0d1-4c22-9e9f-2e4a47ea4dd9",
+        "name": "Eos Amber Travel",
+        "status": "purchased"
       }
     ],
     "tanning": [
