@@ -3,14 +3,14 @@
     "hair": [],
     "skincare": [
       {
-        "id": "migration-skincare-9",
-        "name": "Tazarotene",
-        "status": "purchased"
-      },
-      {
         "id": "migration-skincare-1",
         "name": "Peach & Lily Serum",
         "status": "priority"
+      },
+      {
+        "id": "migration-skincare-9",
+        "name": "Tazarotene",
+        "status": "purchased"
       },
       {
         "id": "migration-skincare-5",
