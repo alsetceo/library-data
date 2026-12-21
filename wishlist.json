@@ -104,11 +104,6 @@
         "status": "stocked"
       },
       {
-        "id": "a222ab3a-6333-437d-8cfd-14fc000a3656",
-        "name": "Prequel Half Half (Hands)",
-        "status": "purchased"
-      },
-      {
         "id": "e46355f3-d6dd-4d0e-a6a6-a031b4c68c3d",
         "name": "Prequel Gleanser",
         "status": "stocked"
@@ -126,6 +121,11 @@
       {
         "id": "30669915-dfc5-424a-8dde-2e49901cbd2b",
         "name": "First Aid KP Scrub",
+        "status": "purchased"
+      },
+      {
+        "id": "a222ab3a-6333-437d-8cfd-14fc000a3656",
+        "name": "Prequel Half Half (Hands)",
         "status": "purchased"
       }
     ],
