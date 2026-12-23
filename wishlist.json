@@ -149,7 +149,8 @@
       {
         "id": "migration-tanning-1",
         "name": "Isle of Paradise Drops Medium",
-        "status": "purchased"
+        "status": "purchased",
+        "note": "Easy to go orange"
       },
       {
         "id": "migration-tanning-2",
