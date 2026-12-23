@@ -174,7 +174,13 @@
     "fragrance": [],
     "clothing": [],
     "shoes": [],
-    "accessories": [],
+    "accessories": [
+      {
+        "id": "0d195cdb-09ac-4f75-95aa-e6abc6f190f3",
+        "name": "Chanel Compact Mirror",
+        "status": "purchased"
+      }
+    ],
     "jewelry": [],
     "bags": [],
     "essentials": [],
