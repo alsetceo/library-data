@@ -61,6 +61,11 @@
         "status": "purchased"
       },
       {
+        "id": "8e21b146-3cfc-4fa2-a401-f7f742405f2e",
+        "name": "________________________________",
+        "status": "purchased"
+      },
+      {
         "id": "migration-skincare-10",
         "name": "Onesize Base Thinner",
         "status": "purchased"
@@ -74,11 +79,6 @@
         "id": "ba37d952-87a3-452b-8e6f-cd90d82a4c21",
         "name": "Prequel Gleanser",
         "status": "stocked"
-      },
-      {
-        "id": "8e21b146-3cfc-4fa2-a401-f7f742405f2e",
-        "name": "________________________________",
-        "status": "purchased"
       }
     ],
     "body": [
