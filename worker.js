@@ -3,7 +3,8 @@ const CALLBACK = "https://library-api.alsetceo.workers.dev/auth/callback";
 const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
-const LIBRARIES = { wishlist: { page: "/my-life/wishlist/", file: "wishlist.json" } };
+const LIBRARIES = { wishlist: { file: "wishlist.json" } };
+const AUTH_PAGES = { app: "/my-life/", wishlist: "/my-life/wishlist/" };
 const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall","discontinued"];
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -64,7 +65,7 @@ function redirect(req,url,cookies=[]) {
   return new Response(null,{status:302,headers:h});
 }
 function returnTo(req,library,envelope,cookies=[]) {
-  return redirect(req,ORIGIN+LIBRARIES[library].page+"#library_session="+encodeURIComponent(envelope),cookies);
+  return redirect(req,ORIGIN+AUTH_PAGES[library]+"#library_session="+encodeURIComponent(envelope),cookies);
 }
 async function github(path,token,options={}) {
   return fetch("https://api.github.com"+path,{
@@ -73,8 +74,8 @@ async function github(path,token,options={}) {
   });
 }
 async function login(req,url,env) {
-  const library=url.searchParams.get("library")||"wishlist";
-  if (!Object.hasOwn(LIBRARIES,library)) return json(req,{error:"Unknown library"},400);
+  const library=url.searchParams.get("library")||"app";
+  if (!Object.hasOwn(AUTH_PAGES,library)) return json(req,{error:"Unknown library"},400);
   const existing=cookie(req,SESSION_COOKIE);
   if (url.searchParams.get("fresh")!=="1" && session(await unseal(existing,env,"session"))) return returnTo(req,library,existing);
   const state=random(),verifier=random();
@@ -86,7 +87,7 @@ async function login(req,url,env) {
 }
 async function callback(req,url,env) {
   const prior=await unseal(cookie(req,STATE_COOKIE),env,"oauth-state");
-  if (!prior || !Object.hasOwn(LIBRARIES,prior.library) || !url.searchParams.get("code") || prior.state!==url.searchParams.get("state")) return json(req,{error:"Sign-in expired or invalid. Start again from your library."},400);
+  if (!prior || !Object.hasOwn(AUTH_PAGES,prior.library) || !url.searchParams.get("code") || prior.state!==url.searchParams.get("state")) return json(req,{error:"Sign-in expired or invalid. Start again from your library."},400);
   const exchange=await fetch("https://github.com/login/oauth/access_token",{
     method:"POST",headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
     body:new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code:url.searchParams.get("code"),redirect_uri:CALLBACK,code_verifier:prior.verifier,repository_id:REPO_ID})
@@ -111,6 +112,24 @@ function validWishlist(data) {
     }
   }
   return true;
+}
+async function sessionAPI(req,env) {
+  if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
+  if (req.method==="OPTIONS") {
+    const h=headers(req);
+    h.set("Access-Control-Allow-Methods","GET, OPTIONS");
+    h.set("Access-Control-Allow-Headers","Authorization");
+    return new Response(null,{status:204,headers:h});
+  }
+  if (req.method!=="GET") return json(req,{error:"Method not allowed"},405);
+  const bearer=(req.headers.get("Authorization")||"").match(/^Bearer (.+)$/);
+  const auth=session(await unseal(bearer?.[1],env,"session"));
+  if (!auth) return json(req,{error:"Sign in again"},401);
+  const identity=await github("/user",auth.token);
+  if (identity.status===401) return json(req,{error:"Sign in again"},401);
+  if (!identity.ok) return json(req,{error:"Unable to verify session"},502);
+  if ((await identity.json()).id!==USER_ID) return json(req,{error:"Sign in again"},401);
+  return json(req,{authenticated:true});
 }
 async function dataAPI(req,env,library) {
   if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
@@ -154,6 +173,7 @@ export default {
       if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) return json(req,{error:"Authentication not configured"},503);
       if (url.pathname==="/auth/start" && req.method==="GET") return await login(req,url,env);
       if (url.pathname==="/auth/callback" && req.method==="GET") return await callback(req,url,env);
+      if (url.pathname==="/auth/session") return await sessionAPI(req,env);
       const library=url.pathname.match(/^\/api\/([a-z-]+)$/)?.[1];
       if (library && Object.hasOwn(LIBRARIES,library)) return await dataAPI(req,env,library);
       return json(req,{error:"Not found"},404);
