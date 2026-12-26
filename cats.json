@@ -37,7 +37,7 @@
     },
     "ellie": {
       "dentalNeeded": false,
-      "appointmentScheduled": null,
+      "appointmentScheduled": false,
       "notes": ""
     }
   }
