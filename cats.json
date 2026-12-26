@@ -1,0 +1,44 @@
+{
+  "items": {
+    "blue": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "henry": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "harley": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "lila": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "max": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "rocky": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "maverick": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    },
+    "ellie": {
+      "dentalNeeded": null,
+      "appointmentScheduled": null,
+      "notes": ""
+    }
+  }
+}
