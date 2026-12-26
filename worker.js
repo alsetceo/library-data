@@ -3,7 +3,7 @@ const CALLBACK = "https://library-api.alsetceo.workers.dev/auth/callback";
 const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
-const LIBRARIES = { wishlist: { file: "wishlist.json" }, admin: { file: "admin.json" }, cats: { file: "cats.json" } };
+const LIBRARIES = { wishlist: { file: "wishlist.json" }, admin: { file: "admin.json" }, cats: { file: "cats.json" }, wardrobe: { file: "wardrobe.json" } };
 const AUTH_PAGES = { app: "/my-life/", wishlist: "/my-life/wishlist/" };
 const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall","discontinued"];
 const encoder = new TextEncoder();
@@ -137,7 +137,30 @@ function validCats(data) {
   }
   return true;
 }
-const VALIDATORS = { wishlist: validWishlist, admin: validAdmin, cats: validCats };
+function validWardrobe(data) {
+  const groups = data?.items;
+  if (!data || Object.keys(data).length !== 1 || !groups || Object.keys(groups).length !== 3 || !["inventory","outfits","missing"].every(k => Array.isArray(groups[k]))) return false;
+  const validText = (value, max, required = false) => typeof value === "string" && value.length <= max && (!required || value.trim().length > 0);
+  const validImage = value => validText(value, 2048) && (!value || /^https:\/\/[^\s]+$/i.test(value));
+  const seen = new Set();
+  const validEntry = (item, keys) => item && typeof item === "object" && !Array.isArray(item) && Object.keys(item).length === keys.length && keys.every(k => Object.hasOwn(item,k)) && validText(item.id,100,true) && !seen.has(item.id) && validText(item.name,200,true);
+  const categories = ["Tops","Bottoms","Dresses & jumpsuits","Outerwear","Shoes","Bags","Accessories","Loungewear & sleepwear","Activewear","Underwear"];
+  for (const item of groups.inventory) {
+    if (!validEntry(item,["id","name","category","color","image","note"]) || !categories.includes(item.category) || !validText(item.color,100) || !validImage(item.image) || !validText(item.note,1000)) return false;
+    seen.add(item.id);
+  }
+  const owned = new Set(seen);
+  for (const outfit of groups.outfits) {
+    if (!validEntry(outfit,["id","name","occasion","pieces","note"]) || !validText(outfit.occasion,100) || !validText(outfit.note,1000) || !Array.isArray(outfit.pieces) || !outfit.pieces.length || new Set(outfit.pieces).size !== outfit.pieces.length || !outfit.pieces.every(id => owned.has(id))) return false;
+    seen.add(outfit.id);
+  }
+  for (const item of groups.missing) {
+    if (!validEntry(item,["id","name","note"]) || !validText(item.note,1000)) return false;
+    seen.add(item.id);
+  }
+  return true;
+}
+const VALIDATORS = { wishlist: validWishlist, admin: validAdmin, cats: validCats, wardrobe: validWardrobe };
 async function sessionAPI(req,env) {
   if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
   if (req.method==="OPTIONS") {
