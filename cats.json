@@ -31,7 +31,7 @@
       "notes": ""
     },
     "maverick": {
-      "dentalNeeded": null,
+      "dentalNeeded": true,
       "appointmentScheduled": null,
       "notes": ""
     },
