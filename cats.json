@@ -36,7 +36,7 @@
       "notes": ""
     },
     "ellie": {
-      "dentalNeeded": null,
+      "dentalNeeded": true,
       "appointmentScheduled": null,
       "notes": ""
     }
