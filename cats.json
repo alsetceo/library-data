@@ -27,7 +27,7 @@
     },
     "rocky": {
       "dentalNeeded": "monitor",
-      "appointmentScheduled": true,
+      "appointmentScheduled": false,
       "notes": ""
     },
     "maverick": {
