@@ -16,7 +16,7 @@
       "notes": ""
     },
     "lila": {
-      "dentalNeeded": null,
+      "dentalNeeded": false,
       "appointmentScheduled": null,
       "notes": ""
     },
