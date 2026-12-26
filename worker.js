@@ -146,7 +146,7 @@ function validWardrobe(data) {
   const validEntry = (item, keys) => item && typeof item === "object" && !Array.isArray(item) && Object.keys(item).length === keys.length && keys.every(k => Object.hasOwn(item,k)) && validText(item.id,100,true) && !seen.has(item.id) && validText(item.name,200,true);
   const categories = ["Tops","Bottoms","Dresses & jumpsuits","Outerwear","Shoes","Bags","Accessories","Loungewear & sleepwear","Activewear","Underwear"];
   for (const item of groups.inventory) {
-    if (!validEntry(item,["id","name","category","color","image","note"]) || !categories.includes(item.category) || !validText(item.color,100) || !validImage(item.image) || !validText(item.note,1000)) return false;
+    if (!validEntry(item,["id","name","category","color","image","note",...(Object.hasOwn(item||{},"backImage")?["backImage"]:[])]) || (Object.hasOwn(item||{},"backImage") && !validImage(item.backImage)) || !categories.includes(item.category) || !validText(item.color,100) || !validImage(item.image) || !validText(item.note,1000)) return false;
     seen.add(item.id);
   }
   const owned = new Set(seen);
