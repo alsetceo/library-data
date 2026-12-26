@@ -3,7 +3,7 @@ const CALLBACK = "https://library-api.alsetceo.workers.dev/auth/callback";
 const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
-const LIBRARIES = { wishlist: { file: "wishlist.json" } };
+const LIBRARIES = { wishlist: { file: "wishlist.json" }, admin: { file: "admin.json" } };
 const AUTH_PAGES = { app: "/my-life/", wishlist: "/my-life/wishlist/" };
 const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall","discontinued"];
 const encoder = new TextEncoder();
@@ -113,6 +113,22 @@ function validWishlist(data) {
   }
   return true;
 }
+function validAdmin(data) {
+  if (!data || typeof data!=="object" || Array.isArray(data) || Object.keys(data).length!==1 || !data.items || typeof data.items!=="object" || Array.isArray(data.items) || Object.keys(data.items).length!==3) return false;
+  const fields={monthly:["id","name","charge","amount"],yearly:["id","name","expiry","charge","amount"],recurring:["id","name","frequency","charge","amount","autoship"]};
+  const seen=new Set();
+  for (const [category,keys] of Object.entries(fields)) {
+    if (!Array.isArray(data.items[category])) return false;
+    for (const item of data.items[category]) {
+      if (!item || typeof item!=="object" || Array.isArray(item) || Object.keys(item).length!==keys.length || !keys.every(k=>Object.hasOwn(item,k)) || typeof item.id!=="string" || !item.id || item.id.length>100 || seen.has(item.id) || typeof item.name!=="string" || !item.name.trim() || item.name.length>200) return false;
+      if (item.amount!==null && (!Number.isFinite(item.amount) || item.amount<0 || item.amount>100000000 || Math.abs(item.amount*100-Math.round(item.amount*100))>0.00001)) return false;
+      for (const key of keys.filter(k=>["expiry","charge","frequency"].includes(k))) if (typeof item[key]!=="string" || item[key].length>100) return false;
+      if (category==="recurring" && typeof item.autoship!=="boolean") return false;
+      seen.add(item.id);
+    }
+  }
+  return true;
+}
 async function sessionAPI(req,env) {
   if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
   if (req.method==="OPTIONS") {
@@ -156,9 +172,9 @@ async function dataAPI(req,env,library) {
   if (input.length>500000) return json(req,{error:"Data too large"},413);
   let body;
   try { body=JSON.parse(input); } catch { return json(req,{error:"Invalid JSON"},400); }
-  if (!body || !/^[a-f0-9]{40}$/.test(body.sha||"") || !validWishlist(body.data)) return json(req,{error:"Invalid data"},400);
+  if (!body || !/^[a-f0-9]{40}$/.test(body.sha||"") || !(library==="wishlist"?validWishlist(body.data):validAdmin(body.data))) return json(req,{error:"Invalid data"},400);
   const result=await github(path,auth.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-    message:"Update wishlist",content:b64(encoder.encode(JSON.stringify(body.data,null,2)+"\n")),sha:body.sha,branch:"main"
+    message:"Update "+library,content:b64(encoder.encode(JSON.stringify(body.data,null,2)+"\n")),sha:body.sha,branch:"main"
   })});
   if (result.status===409 || result.status===422) return json(req,{error:"The list changed elsewhere. Reload to avoid overwriting changes."},409);
   if (!result.ok) return json(req,{error:result.status===401?"Sign in again":"Could not save data"},result.status===401?401:502);
