@@ -12,7 +12,7 @@
     },
     "harley": {
       "dentalNeeded": "monitor",
-      "appointmentScheduled": true,
+      "appointmentScheduled": false,
       "notes": ""
     },
     "lila": {
