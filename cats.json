@@ -32,7 +32,7 @@
     },
     "maverick": {
       "dentalNeeded": false,
-      "appointmentScheduled": true,
+      "appointmentScheduled": false,
       "notes": ""
     },
     "ellie": {
