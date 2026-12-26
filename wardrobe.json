@@ -49,6 +49,54 @@
         "color": "Heather gray",
         "image": "https://alsetceo.github.io/my-life/wardrobe/images/gray-leggings-edited.webp",
         "note": "Catalog photo edited for presentation; original product photo retained."
+      },
+      {
+        "id": "wardrobe-pacsun-jessa-cami-pink",
+        "name": "Pacsun Jessa Sleek Cami Top",
+        "category": "Tops",
+        "color": "Pink",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/pacsun-jessa-cami-pink.webp",
+        "note": "Catalog image generated from supplied product reference."
+      },
+      {
+        "id": "wardrobe-pacsun-jessa-cami-red",
+        "name": "Pacsun Jessa Sleek Cami Top",
+        "category": "Tops",
+        "color": "Red",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/pacsun-jessa-cami-red.webp",
+        "note": "Catalog image generated from supplied product reference."
+      },
+      {
+        "id": "wardrobe-john-galt-silver-sweat-shorts",
+        "name": "John Galt Silver Sweat Shorts",
+        "category": "Bottoms",
+        "color": "Silver",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/john-galt-silver-sweat-shorts.webp",
+        "note": "Catalog image generated from supplied product reference."
+      },
+      {
+        "id": "wardrobe-john-galt-red-plaid-ruffle-shorts",
+        "name": "John Galt Red Plaid Ruffle Micro Shorts",
+        "category": "Loungewear & sleepwear",
+        "color": "Red plaid",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/john-galt-red-plaid-ruffle-shorts.webp",
+        "note": "Catalog image generated from supplied product reference."
+      },
+      {
+        "id": "wardrobe-la-hearts-black-micro-mini-skort",
+        "name": "LA Hearts Micro Mini Skort",
+        "category": "Bottoms",
+        "color": "Black",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/la-hearts-black-micro-mini-skort.webp",
+        "note": "Catalog image generated from supplied product reference."
+      },
+      {
+        "id": "wardrobe-pacsun-brown-terry-mini-sweat-shorts",
+        "name": "Pacsun Soft Terry Mini Sweat Shorts",
+        "category": "Bottoms",
+        "color": "Brown",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/pacsun-brown-terry-mini-sweat-shorts.webp",
+        "note": "Catalog image generated from supplied product reference."
       }
     ],
     "outfits": [],
