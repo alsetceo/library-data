@@ -3,7 +3,7 @@ const CALLBACK = "https://library-api.alsetceo.workers.dev/auth/callback";
 const USER_ID = 343815330;
 const REPO_ID = "1505293552";
 const REPO = "alsetceo/library-data";
-const LIBRARIES = { wishlist: { file: "wishlist.json" }, admin: { file: "admin.json" } };
+const LIBRARIES = { wishlist: { file: "wishlist.json" }, admin: { file: "admin.json" }, cats: { file: "cats.json" } };
 const AUTH_PAGES = { app: "/my-life/", wishlist: "/my-life/wishlist/" };
 const CATEGORIES = ["hair","skincare","body","dental","exercise","health","manicure","pedicure","tanning","makeup","lip","fragrance","clothing","shoes","accessories","jewelry","bags","essentials","catchall","discontinued"];
 const encoder = new TextEncoder();
@@ -129,6 +129,15 @@ function validAdmin(data) {
   }
   return true;
 }
+function validCats(data) {
+  if (!data || typeof data!=="object" || Array.isArray(data) || Object.keys(data).length!==1 || !data.items || typeof data.items!=="object" || Array.isArray(data.items) || Object.keys(data.items).length!==8) return false;
+  for (const name of ["blue","henry","harley","lila","max","rocky","maverick","ellie"]) {
+    const item=data.items[name];
+    if (!item || typeof item!=="object" || Array.isArray(item) || Object.keys(item).length!==3 || ![true,false,null].includes(item.dentalNeeded) || ![true,false,null].includes(item.appointmentScheduled) || typeof item.notes!=="string" || item.notes.length>4000) return false;
+  }
+  return true;
+}
+const VALIDATORS = { wishlist: validWishlist, admin: validAdmin, cats: validCats };
 async function sessionAPI(req,env) {
   if (req.headers.get("Origin")!==ORIGIN) return json(req,{error:"Origin not allowed"},403);
   if (req.method==="OPTIONS") {
@@ -172,7 +181,7 @@ async function dataAPI(req,env,library) {
   if (input.length>500000) return json(req,{error:"Data too large"},413);
   let body;
   try { body=JSON.parse(input); } catch { return json(req,{error:"Invalid JSON"},400); }
-  if (!body || !/^[a-f0-9]{40}$/.test(body.sha||"") || !(library==="wishlist"?validWishlist(body.data):validAdmin(body.data))) return json(req,{error:"Invalid data"},400);
+  if (!body || !/^[a-f0-9]{40}$/.test(body.sha||"") || !VALIDATORS[library](body.data)) return json(req,{error:"Invalid data"},400);
   const result=await github(path,auth.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({
     message:"Update "+library,content:b64(encoder.encode(JSON.stringify(body.data,null,2)+"\n")),sha:body.sha,branch:"main"
   })});
