@@ -7,7 +7,7 @@
     },
     "henry": {
       "dentalNeeded": true,
-      "appointmentScheduled": null,
+      "appointmentScheduled": true,
       "notes": ""
     },
     "harley": {
