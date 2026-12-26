@@ -133,7 +133,7 @@ function validCats(data) {
   if (!data || typeof data!=="object" || Array.isArray(data) || Object.keys(data).length!==1 || !data.items || typeof data.items!=="object" || Array.isArray(data.items) || Object.keys(data.items).length!==8) return false;
   for (const name of ["blue","henry","harley","lila","max","rocky","maverick","ellie"]) {
     const item=data.items[name];
-    if (!item || typeof item!=="object" || Array.isArray(item) || Object.keys(item).length!==3 || ![true,false,null].includes(item.dentalNeeded) || ![true,false,null].includes(item.appointmentScheduled) || typeof item.notes!=="string" || item.notes.length>4000) return false;
+    if (!item || typeof item!=="object" || Array.isArray(item) || Object.keys(item).length!==3 || ![true,false,null,"monitor"].includes(item.dentalNeeded) || ![true,false,null].includes(item.appointmentScheduled) || typeof item.notes!=="string" || item.notes.length>4000) return false;
   }
   return true;
 }
