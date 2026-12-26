@@ -1,7 +1,7 @@
 {
   "items": {
     "blue": {
-      "dentalNeeded": true,
+      "dentalNeeded": false,
       "appointmentScheduled": null,
       "notes": ""
     },
