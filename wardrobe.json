@@ -1,6 +1,56 @@
 {
   "items": {
-    "inventory": [],
+    "inventory": [
+      {
+        "id": "wardrobe-112946817qud",
+        "name": "PINK plaid-logo zip hoodie",
+        "category": "Tops",
+        "color": "Cream",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/112946817QUD_OF_F.webp",
+        "note": ""
+      },
+      {
+        "id": "wardrobe-1128579775la",
+        "name": "Pointelle-knit cardigan",
+        "category": "Tops",
+        "color": "Pink",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/1128579775LA_OF_F.webp",
+        "note": ""
+      },
+      {
+        "id": "wardrobe-112895714lou",
+        "name": "Ribbed snap-front Henley",
+        "category": "Tops",
+        "color": "Cream",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/112895714LOU_OF_F.webp",
+        "note": ""
+      },
+      {
+        "id": "wardrobe-1128579875la",
+        "name": "Pointelle-knit shorts",
+        "category": "Loungewear & sleepwear",
+        "color": "Pink",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/1128579875LA_OF_F.webp",
+        "note": "Matches the pink pointelle-knit cardigan."
+      },
+      {
+        "id": "wardrobe-112949927qg9",
+        "name": "PINK fitted zip hoodie",
+        "category": "Tops",
+        "color": "Dark green",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/112949927QG9_OF_F.webp",
+        "note": "",
+        "backImage": "https://alsetceo.github.io/my-life/wardrobe/images/112949927QG9_OM_B.webp"
+      },
+      {
+        "id": "wardrobe-112512576bni",
+        "name": "High-waisted leggings",
+        "category": "Activewear",
+        "color": "Heather gray",
+        "image": "https://alsetceo.github.io/my-life/wardrobe/images/gray-leggings-edited.webp",
+        "note": "Catalog photo edited for presentation; original product photo retained."
+      }
+    ],
     "outfits": [],
     "missing": []
   }
